@@ -177,7 +177,7 @@ def get_calibration_data(
     num_samples = num_samples or dataset.default_num_calibration_samples()
 
     # Round num samples to largest multiple of batch_size less than number requested
-    num_samples = (num_samples // batch_size) * batch_size
+    num_samples = (int(num_samples) // batch_size) * batch_size
     print(f"Loading {num_samples} calibration samples.")
     torch_dataset = sample_dataset(dataset, num_samples)
     dataloader = DataLoader(torch_dataset, batch_size=batch_size)
